@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Intensivo 12 Semanas — .NET, C#, SQL Server & Azure</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            950: '#080c14'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Scrollbar refinada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.25);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.45);
+        }
+        /* Estilo de texto tachado ao marcar tarefa */
+        .task-checkbox:checked + .task-content .task-title {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Branding e Título -->
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="p-2.5 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white shadow-lg shadow-sky-500/20 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                Roadmap Engenharia .NET & Azure
+                            </h1>
+                            <span class="px-2 py-0.5 text-xs font-mono font-bold rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30">
+                                Intensivo 12 Semanas • 6 Sprints
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            C# Moderno • SQL Server • Clean Architecture • Azure Cloud & Mensageria • Projeto: <span class="font-semibold text-slate-700 dark:text-slate-300">OrdersSystem</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação (Tema, Exportar, Importar, Resetar) -->
+                <div class="flex items-center flex-wrap gap-2">
+                    <button id="btnThemeToggle" title="Alternar Tema Claro/Escuro" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+                        <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                        </svg>
+                        <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                        </svg>
+                    </button>
+
+                    <button id="btnExport" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition">
+                        <svg class="w-3.5 h-3.5 text-sky-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        Exportar Progresso
+                    </button>
+
+                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                        Importar JSON
+                        <input type="file" id="inputImport" accept=".json" class="hidden">
+                    </label>
+
+                    <button id="btnOpenResetModal" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-900/40 text-rose-600 dark:text-rose-400 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                        Resetar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Dashboard Superior de Métricas -->
+        <section aria-label="Painel de Progresso" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Card 1: Progresso Obrigatório Geral -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Progresso Obrigatório</span>
+                        <span class="p-1.5 rounded-lg bg-sky-500/10 text-sky-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-2.5 flex items-baseline gap-2">
+                        <span id="statOverallPercent" class="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">0%</span>
+                        <span id="statRequiredRatio" class="text-xs font-mono text-slate-500 dark:text-slate-400">(0/0 itens)</span>
+                    </div>
+                    <div class="mt-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+                        <div id="statOverallBar" class="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Semanas Concluídas -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Semanas Concluídas</span>
+                        <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-2.5 flex items-baseline gap-2">
+                        <span id="statWeeksDone" class="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">0</span>
+                        <span class="text-sm font-medium text-slate-500 dark:text-slate-400">/ 12 semanas</span>
+                    </div>
+                    <p id="statNextWeekHint" class="mt-3 text-xs text-slate-500 dark:text-slate-400 truncate">
+                        Próxima: Semana 1 (Sprint 1)
+                    </p>
+                </div>
+
+                <!-- Card 3: Progresso por Categoria -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Por Categoria</span>
+                        <span class="p-1.5 rounded-lg bg-purple-500/10 text-purple-500">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 005.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 009.568 3z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px] font-mono font-semibold">
+                        <span id="statAluraCount" class="px-2 py-1 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Alura: 0/0</span>
+                        <span id="statUdemyCount" class="px-2 py-1 rounded-lg bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20">Udemy: 0/0</span>
+                        <span id="statMsLearnCount" class="px-2 py-1 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20">MS Learn: 0/0</span>
+                        <span id="statLabCount" class="px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Prática: 0/12</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Extras Opcionais + Auto-save -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Extras Opcionais</span>
+                        <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Auto-save
+                        </span>
+                    </div>
+                    <div class="mt-2 flex items-baseline gap-2">
+                        <span id="statExtrasDone" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">0</span>
+                        <span id="statExtrasTotal" class="text-xs font-mono text-slate-500 dark:text-slate-400">/ 0 bônus</span>
+                    </div>
+                    <p id="statLastSaved" class="text-[11px] font-mono text-slate-400 dark:text-slate-500 mt-2 truncate">
+                        Não afeta o % obrigatório
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cards de Navegação Rápida por Sprint (1 a 6) -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Navegação & Progresso por Sprint (Clique para ir)</h2>
+                    <div class="flex items-center gap-2">
+                        <button id="btnExpandAll" class="text-xs text-sky-600 dark:text-sky-400 hover:underline font-medium">Expandir todos</button>
+                        <span class="text-slate-300 dark:text-slate-700">|</span>
+                        <button id="btnCollapseAll" class="text-xs text-slate-500 dark:text-slate-400 hover:underline font-medium">Recolher todos</button>
+                    </div>
+                </div>
+                <div id="sprintMiniCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+                    <!-- Preenchido dinamicamente via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Filtros e Busca Instantânea -->
+        <section aria-label="Filtros e Pesquisa" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                <!-- Busca textual -->
+                <div class="md:col-span-5 relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Buscar por Span, Dapper, Testcontainers, Outbox, Bicep, OpenTelemetry..."
+                        class="w-full pl-10 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+                    <button id="btnClearSearch" title="Limpar busca" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Filtro por Sprint -->
+                <div class="md:col-span-3">
+                    <select id="filterSprint" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+                        <option value="all">Todos os Sprints (1 a 6)</option>
+                        <option value="1">Sprint 1: .NET & C# Moderno (Sem. 1–2)</option>
+                        <option value="2">Sprint 2: SQL Server & Dados (Sem. 3–4)</option>
+                        <option value="3">Sprint 3: Arquitetura & Resiliência (Sem. 5–6)</option>
+                        <option value="4">Sprint 4: Azure Compute & Zero Trust (Sem. 7–8)</option>
+                        <option value="5">Sprint 5: Mensageria & Eventos (Sem. 9–10)</option>
+                        <option value="6">Sprint 6: DevOps, IaC & Observabilidade (Sem. 11–12)</option>
+                    </select>
+                </div>
+
+                <!-- Filtro por Status -->
+                <div class="md:col-span-2">
+                    <select id="filterStatus" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+                        <option value="all">Status: Todos</option>
+                        <option value="pending">Pendentes</option>
+                        <option value="completed">Concluídos</option>
+                    </select>
+                </div>
+
+                <!-- Filtro por Tipo -->
+                <div class="md:col-span-2">
+                    <select id="filterType" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+                        <option value="all">Tipo: Todos</option>
+                        <option value="alura">Alura</option>
+                        <option value="udemy">Udemy</option>
+                        <option value="mslearn">Microsoft Learn</option>
+                        <option value="practice">Prática / Projeto</option>
+                        <option value="extra">Extras (Opcionais)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container Principal dos Sprints e Semanas -->
+        <section id="roadmapContainer" class="space-y-6">
+            <!-- Renderizado via JS -->
+        </section>
+
+        <!-- Estado Vazio de Busca -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="inline-flex p-3 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                </svg>
+            </div>
+            <h3 class="text-base font-semibold text-slate-900 dark:text-white">Nenhum item corresponde ao filtro</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Limpe o campo de pesquisa ou redefina os filtros selecionados.</p>
+            <button id="btnResetFilters" class="mt-4 px-4 py-2 text-xs font-medium rounded-xl bg-sky-500 hover:bg-sky-600 text-white transition">
+                Limpar Filtros
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+        Roadmap Intensivo 12 Semanas • Engenharia de Software (.NET, C#, SQL Server & Microsoft Azure) • Projeto Integrador: OrdersSystem
+    </footer>
+
+    <!-- Modal de Confirmação de Reset (Sem usar confirm() nativo) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 text-rose-500">
+                <div class="p-2 rounded-xl bg-rose-500/10">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Resetar todo o progresso?</h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Isso desmarcará todos os cursos, referências, práticas e extras concluídos, além de apagar seu diário de bordo salvo neste navegador. Exporte um backup JSON antes, se desejar.
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="btnCancelReset" class="px-4 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                    Cancelar
+                </button>
+                <button id="btnConfirmReset" class="px-4 py-2 text-xs font-medium rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition">
+                    Sim, resetar tudo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-xl border border-slate-700">
+            <span id="toastIcon" class="text-emerald-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </span>
+            <span id="toastMessage">Mensagem</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Dados completos do Roteiro Intensivo de 12 Semanas (6 Sprints)
+         * Inclui cursos da Alura, Udemy, links oficiais Microsoft Learn, Prática e Extras Opcionais por Sprint.
+         */
+        const ROADMAP_12W_DATA = [
+            {
+                id: 1,
+                title: "Sprint 1: Engenharia Moderna com C# e .NET",
+                subtitle: "Semanas 1 e 2 • Gestão de memória, assincronismo real, Minimal APIs, ProblemDetails e testes unitários",
+                weeks: [
+                    {
+                        week: 1,
+                        title: "Gestão de Memória, Assincronismo Real e Concorrência",
+                        tags: ["Span<T>", "Memory<T>", "ReadOnlySpan<char>", "async/await", "ValueTask", "CancellationToken", "Channel<T>"],
+                        tasks: [
+                            {
+                                id: "s1w1-alura-1",
+                                type: "alura",
+                                label: ".NET: gerenciamento de memória para otimização de performance",
+                                url: "https://www.alura.com.br/busca?query=.NET%3A+gerenciamento+de+mem%C3%B3ria+para+otimiza%C3%A7%C3%A3o+de+performance",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s1w1-alura-2",
+                                type: "alura",
+                                label: "C# Async: aplique recursos de programação assíncrona em seus projetos",
+                                url: "https://cursos.alura.com.br/app/course/csharp-async-recursos-programacao-assincrona-projetos",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s1w1-ms-1",
+                                type: "mslearn",
+                                label: "Memory and Span usage guidelines",
+                                url: "https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s1w1-ms-2",
+                                type: "mslearn",
+                                label: "Asynchronous programming with async and await",
+                                url: "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s1w1-ms-3",
+                                type: "mslearn",
+                                label: "System.Threading.Channels overview",
+                                url: "https://learn.microsoft.com/en-us/dotnet/core/extensions/channels",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s1w1-prac-1",
+                                type: "practice",
+                                label: "Criar biblioteca de parsing de CSV de pedidos usando ReadOnlySpan<char> sem alocação de strings intermediárias e pipeline produtor/consumidor assíncrono com Channel<T> e cancelamento gracioso."
+                            }
+                        ]
+                    },
+                    {
+                        week: 2,
+                        title: "ASP.NET Core Moderno, Contratos e Testes Unitários",
+                        tags: ["Minimal APIs", "Middlewares", "DI", "IExceptionHandler", "ProblemDetails", "xUnit", "NSubstitute"],
+                        tasks: [
+                            {
+                                id: "s1w2-udemy-1",
+                                type: "udemy",
+                                label: "Curso Web API ASP .NET Core Essencial (Macoratti) — módulos de Minimal APIs, DI, Middlewares e Erros",
+                                url: "https://www.udemy.com/courses/search/?q=Web+API+ASP+.NET+Core+Essencial+Macoratti",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s1w2-alura-1",
+                                type: "alura",
+                                label: "C# e .NET: aprenda a criar testes limpos com boas práticas",
+                                url: "https://cursos.alura.com.br/app/course/csharp-criar-testes-limpos-boas-praticas",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s1w2-ms-1",
+                                type: "mslearn",
+                                label: "ASP.NET Core Best Practices",
+                                url: "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s1w2-ms-2",
+                                type: "mslearn",
+                                label: "Minimal APIs overview",
+                                url: "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/overview",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s1w2-ms-3",
+                                type: "mslearn",
+                                label: "Handle errors in ASP.NET Core & ProblemDetails (RFC 9457)",
+                                url: "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s1w2-prac-1",
+                                type: "practice",
+                                label: "Estruturar a API inicial (POST /orders, GET /orders/{id}) com Minimal APIs, validação de entrada, ProblemDetails e suíte de testes unitários para cálculo de desconto e impostos."
+                            }
+                        ]
+                    }
+                ],
+                extras: [
+                    {
+                        id: "s1-extra-1",
+                        type: "extra",
+                        label: "Revisão de C# moderno (records, pattern matching, NRT)",
+                        url: "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/functional/pattern-matching",
+                        linkText: "Pattern Matching (MS Learn)",
+
+                    },
+		    {
+                        id: "s1-extra-2",
+                        type: "extra",
+                        label: "Revisão de C# moderno: otimização de consultas LINQ (Alura: C# LINQ)",
+			url: "https://cursos.alura.com.br/app/course/csharp-manipulacao-dados",
+                        linkText: "Alura: C# LINQ",
+                        secondaryUrl: "https://cursos.alura.com.br/app/course/chsharp-linq-explorando-ferramentas-consulta",
+                        secondaryText: "Alura: C# LINQ 2"
+
+                    },
+
+                    {
+                        id: "s1-extra-3",
+                        type: "extra",
+                        label: "Paralelismo CPU-bound com Parallel.ForEachAsync e PLINQ (Alura: C# e .NET: Paralelismo no mundo real)",
+                        url: "https://www.alura.com.br/busca?query=C%23+e+.NET%3A+Paralelismo+no+mundo+real",
+                        linkText: "Alura: Paralelismo"
+                    },
+                    {
+                        id: "s1-extra-4",
+                        type: "extra",
+                        label: "Benchmarking: Medir alocações e tempo de execução comparando string.Split vs Span<T> com BenchmarkDotNet",
+                        url: "https://benchmarkdotnet.org/",
+                        linkText: "Docs BenchmarkDotNet"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Sprint 2: SQL Server Performance e Acesso Híbrido",
+                subtitle: "Semanas 3 e 4 • T-SQL avançado, indexação, Execution Plans, Deadlocks e EF Core + Dapper",
+                weeks: [
+                    {
+                        week: 3,
+                        title: "T-SQL Avançado, Indexação, Execution Plans e Concorrência",
+                        tags: ["CTEs", "Window Functions", "Covering Indexes", "INCLUDE", "Key Lookup", "Deadlocks", "RCSI"],
+                        tasks: [
+                            {
+                                id: "s2w3-alura-1",
+                                type: "alura",
+                                label: "Microsoft SQL Server 2022: consultas avançadas",
+                                url: "https://www.alura.com.br/busca?query=Microsoft+SQL+Server+2022%3A+consultas+avan%C3%A7adas",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s2w3-alura-2",
+                                type: "alura",
+                                label: "Microsoft SQL Server 2022: performance",
+                                url: "https://www.alura.com.br/busca?query=Microsoft+SQL+Server+2022%3A+performance",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s2w3-udemy-1",
+                                type: "udemy",
+                                label: "SQL Server — Tuning e Performance (Índices e Planos de Execução)",
+                                url: "https://www.udemy.com/courses/search/?q=SQL+Server+Tuning+Performance+Execution+Plans",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s2w3-ms-1",
+                                type: "mslearn",
+                                label: "SQL Server Index Architecture and Design Guide",
+                                url: "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s2w3-ms-2",
+                                type: "mslearn",
+                                label: "Execution Plan Overview",
+                                url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/execution-plans",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s2w3-ms-3",
+                                type: "mslearn",
+                                label: "Transaction Locking and Row Versioning Guide",
+                                url: "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s2w3-prac-1",
+                                type: "practice",
+                                label: "Modelar OrdersDb (Orders, OrderItems, Customers, OutboxMessages), inserir 1M de linhas sintéticas, eliminar Key Lookups com Covering Indexes (SET STATISTICS IO ON) e simular/resolver um Deadlock."
+                            }
+                        ]
+                    },
+                    {
+                        week: 4,
+                        title: "Persistência Híbrida no .NET (EF Core + Dapper)",
+                        tags: ["EF Core", "Dapper", "Migrations", "Fluent API", "AsNoTracking", "N+1", "Keyset Pagination"],
+                        tasks: [
+                            {
+                                id: "s2w4-alura-1",
+                                type: "alura",
+                                label: ".NET: avance na persistência com EF Core",
+                                url: "https://www.alura.com.br/busca?query=.NET%3A+avance+na+persist%C3%AAncia+com+EF+Core",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s2w4-udemy-1",
+                                type: "udemy",
+                                label: "Entity Framework Core Essencial (Macoratti) — Fluent API e performance",
+                                url: "https://www.udemy.com/courses/search/?q=Entity+Framework+Core+Essencial+Macoratti",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s2w4-ms-1",
+                                type: "mslearn",
+                                label: "Efficient Querying in Entity Framework Core",
+                                url: "https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s2w4-ms-2",
+                                type: "mslearn",
+                                label: "Tracking vs. No-Tracking Queries in EF Core",
+                                url: "https://learn.microsoft.com/en-us/ef/core/querying/tracking",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s2w4-ms-3",
+                                type: "mslearn",
+                                label: "Pagination in EF Core — Offset vs Keyset",
+                                url: "https://learn.microsoft.com/en-us/ef/core/querying/pagination",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s2w4-prac-1",
+                                type: "practice",
+                                label: "Implementar camada de dados híbrida: EF Core para comandos transacionais de escrita e Dapper com Keyset Pagination (WHERE Id > @LastId ORDER BY Id) para listagem do histórico de pedidos."
+                            }
+                        ]
+                    }
+                ],
+                extras: [
+                    {
+                        id: "s2-extra-1",
+                        type: "extra",
+                        label: "Programação dentro do banco: Stored Procedures, UDFs e Triggers (Alura: SQL Server 2022: procedures e funções)",
+                        url: "https://learn.microsoft.com/en-us/sql/relational-databases/stored-procedures/create-a-stored-procedure",
+                        linkText: "Stored Procedures (MS Learn)",
+                        secondaryUrl: "https://www.alura.com.br/busca?query=Microsoft+SQL+Server+2022%3A+aprofundando+em+procedures+e+fun%C3%A7%C3%B5es",
+                        secondaryText: "Alura: Procedures"
+                    },
+                    {
+                        id: "s2-extra-2",
+                        type: "extra",
+                        label: "Parameter Sniffing: Diagnosticar planos em cache prejudicados por parâmetros atípicos e uso de OPTION (RECOMPILE) ou OPTIMIZE FOR",
+                        url: "https://learn.microsoft.com/en-us/sql/relational-databases/performance/parameter-sensitivity",
+                        linkText: "Parameter Sensitivity (MS Learn)"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Sprint 3: Design de Software, Contratos e Resiliência",
+                subtitle: "Semanas 5 e 6 • Clean Architecture, DDD tático, Idempotency-Key, Rate Limit, Polly e Testcontainers",
+                weeks: [
+                    {
+                        week: 5,
+                        title: "Clean Architecture, DDD Tático e Contratos de API",
+                        tags: ["Clean Architecture", "Aggregates", "Value Objects", "Domain Events", "Idempotency-Key", "RateLimiting"],
+                        tasks: [
+                            {
+                                id: "s3w5-alura-1",
+                                type: "alura",
+                                label: "Arquitetura .NET: descomplicando a Clean Architecture",
+                                url: "https://cursos.alura.com.br/app/course/arquitetura-dotnet-descomplicando-clean-architecture",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s3w5-udemy-1",
+                                type: "udemy",
+                                label: "Clean Architecture Essencial — ASP .NET Core com C# (Macoratti)",
+                                url: "https://www.udemy.com/courses/search/?q=Clean+Architecture+Essencial+Macoratti",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s3w5-ms-1",
+                                type: "mslearn",
+                                label: "Common web application architectures — Clean Architecture",
+                                url: "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s3w5-ms-2",
+                                type: "mslearn",
+                                label: "Designing a DDD-oriented microservice",
+                                url: "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/ddd-oriented-microservice",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s3w5-ms-3",
+                                type: "mslearn",
+                                label: "Rate limiting middleware in ASP.NET Core",
+                                url: "https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s3w5-prac-1",
+                                type: "practice",
+                                label: "Refatorar projeto em Domain, Application, Infrastructure e Api; encapsular transições no agregado Order; implementar verificação de Idempotency-Key no POST /orders e política de Rate Limiting."
+                            }
+                        ]
+                    },
+                    {
+                        week: 6,
+                        title: "Resiliência HTTP e Testes de Integração Reais",
+                        tags: ["Http.Resilience", "Polly v8", "Retry + Jitter", "Circuit Breaker", "Testcontainers", "WebApplicationFactory"],
+                        tasks: [
+                            {
+                                id: "s3w6-alura-1",
+                                type: "alura",
+                                label: "Testes em .NET: aplicando testes de integração em APIs",
+                                url: "https://www.alura.com.br/busca?query=Testes+em+.NET%3A+aplicando+testes+de+integra%C3%A7%C3%A3o+em+APIs",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s3w6-udemy-1",
+                                type: "udemy",
+                                label: "Microsserviços com .NET (módulos de comunicação síncrona e Polly)",
+                                url: "https://www.udemy.com/courses/search/?q=Microsservicos+com+.NET+Polly",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s3w6-ms-1",
+                                type: "mslearn",
+                                label: "Build resilient HTTP apps: Key development patterns",
+                                url: "https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s3w6-ms-2",
+                                type: "mslearn",
+                                label: "Integration tests in ASP.NET Core",
+                                url: "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s3w6-prac-1",
+                                type: "practice",
+                                label: "Criar cliente HTTP tipado para validação de crédito com Retry + Jitter, Circuit Breaker e Timeout; escrever testes de integração com WebApplicationFactory + Testcontainers (SQL Server real em Docker)."
+                            }
+                        ]
+                    }
+                ],
+                extras: [
+                    {
+                        id: "s3-extra-1",
+                        type: "extra",
+                        label: "DDD Estratégico: Bounded Contexts, Context Mapping (ACL, Open Host Service) e Ubiquitous Language",
+                        url: "https://cursos.alura.com.br/app/course/arquitetura-dotnet-aplicacoes-domain-driven-design-estrategico",
+                        linkText: "Alura: DDD Estratégico"
+                    },
+                    {
+                        id: "s3-extra-2",
+                        type: "extra",
+                        label: "Princípios SOLID e Design Patterns clássicos (Strategy, Decorator, Factory, Specification) aplicados ao domínio",
+                        url: "https://cursos.alura.com.br/app/course/csharp-aplique-principios-solid-e-padroes-de-projeto",
+                        linkText: "Alura: SOLID & Patterns"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Sprint 4: Azure Compute, Dados e Segurança Zero Trust",
+                subtitle: "Semanas 7 e 8 • Container Apps, ACR, Azure SQL, Entra ID, Managed Identity, Key Vault, Private Endpoints e APIM",
+                weeks: [
+                    {
+                        week: 7,
+                        title: "Contêineres, Azure Container Apps e Azure SQL Database",
+                        tags: ["Dockerfile multi-stage", "ACR", "Azure Container Apps", "Azure SQL Database", "DTU vs vCore"],
+                        tasks: [
+                            {
+                                id: "s4w7-alura-1",
+                                type: "alura",
+                                label: ".NET: Soluções em nuvem com Azure na prática",
+                                url: "https://www.alura.com.br/busca?query=.NET%3A+Solu%C3%A7%C3%B5es+em+nuvem+com+Azure+na+pr%C3%A1tica",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s4w7-udemy-1",
+                                type: "udemy",
+                                label: "AZ-204 (Alan Rodrigues / Higor Barbosa) — módulos de Containers, App Service e Azure SQL",
+                                url: "https://www.udemy.com/courses/search/?q=AZ-204+Alan+Rodrigues+Higor+Barbosa",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s4w7-ms-1",
+                                type: "mslearn",
+                                label: "Azure Container Apps overview",
+                                url: "https://learn.microsoft.com/en-us/azure/container-apps/overview",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s4w7-ms-2",
+                                type: "mslearn",
+                                label: "Choose an Azure compute service",
+                                url: "https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s4w7-ms-3",
+                                type: "mslearn",
+                                label: "Azure SQL Database purchasing models — DTU vs vCore",
+                                url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s4w7-prac-1",
+                                type: "practice",
+                                label: "Empacotar a API em imagem Docker multi-stage non-root, enviar ao ACR, publicar no Azure Container Apps e conectar a um Azure SQL Database aplicando as migrations."
+                            }
+                        ]
+                    },
+                    {
+                        week: 8,
+                        title: "Identidade, Segredos e Isolamento de Rede (Zero Trust)",
+                        tags: ["Microsoft Entra ID", "Managed Identity", "Passwordless SQL", "Azure Key Vault", "VNets", "Private Endpoints", "APIM"],
+                        tasks: [
+                            {
+                                id: "s4w8-alura-1",
+                                type: "alura",
+                                label: "Azure Cloud: segurança e recursos avançados",
+                                url: "https://www.alura.com.br/busca?query=Azure+Cloud%3A+seguran%C3%A7a+e+recursos+avan%C3%A7ados",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s4w8-udemy-1",
+                                type: "udemy",
+                                label: "AZ-204 (Alan Rodrigues / Higor Barbosa) — módulos Entra ID, Key Vault e API Management",
+                                url: "https://www.udemy.com/courses/search/?q=AZ-204+Entra+ID+Key+Vault+APIM",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s4w8-ms-1",
+                                type: "mslearn",
+                                label: "Managed identities for Azure resources",
+                                url: "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s4w8-ms-2",
+                                type: "mslearn",
+                                label: "Connect to Azure SQL with Microsoft Entra authentication",
+                                url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-configure",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s4w8-ms-3",
+                                type: "mslearn",
+                                label: "What is Azure Private Endpoint?",
+                                url: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s4w8-ms-4",
+                                type: "mslearn",
+                                label: "Azure API Management overview",
+                                url: "https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s4w8-prac-1",
+                                type: "practice",
+                                label: "Remover 100% das senhas de conexão usando System-Assigned Managed Identity para acessar Azure SQL e Key Vault; isolar banco e cofre com Private Endpoints na VNet e expor API atrás do APIM com JWT."
+                            }
+                        ]
+                    }
+                ],
+                extras: [
+                    {
+                        id: "s4-extra-1",
+                        type: "extra",
+                        label: "Azure Cache for Redis: Estratégia Cache-Aside com IDistributedCache / HybridCache no .NET",
+                        url: "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview",
+                        linkText: "Azure Cache for Redis (MS Learn)"
+                    },
+                    {
+                        id: "s4-extra-2",
+                        type: "extra",
+                        label: "Orquestração Kubernetes gerenciada: Pods, Services e Ingress no AKS (Alura: Azure: gerencie Kubernetes com AKS e ACR)",
+                        url: "https://www.alura.com.br/busca?query=Azure%3A+gerencie+Kubernetes+com+AKS+e+ACR",
+                        linkText: "Alura: AKS e ACR"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Sprint 5: Mensageria e Arquitetura Orientada a Eventos",
+                subtitle: "Semanas 9 e 10 • Azure Service Bus, Transactional Outbox, Inbox Pattern, DLQ, Event Grid, Functions e Claim Check",
+                weeks: [
+                    {
+                        week: 9,
+                        title: "Azure Service Bus e Transactional Outbox Pattern",
+                        tags: ["Azure Service Bus", "Topics & Subscriptions", "SQL Filters", "ServiceBusProcessor", "Outbox Pattern"],
+                        tasks: [
+                            {
+                                id: "s5w9-udemy-1",
+                                type: "udemy",
+                                label: "Microservices Architecture and Implementation on .NET (Mehmet Ozkaya) — Outbox Pattern + AZ-204 (Service Bus)",
+                                url: "https://www.udemy.com/courses/search/?q=Microservices+Architecture+and+Implementation+on+.NET+Mehmet+Ozkaya",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s5w9-ms-1",
+                                type: "mslearn",
+                                label: "Azure Service Bus messaging overview",
+                                url: "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s5w9-ms-2",
+                                type: "mslearn",
+                                label: "Choose between Azure messaging services",
+                                url: "https://learn.microsoft.com/en-us/azure/event-grid/compare-messaging-services",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s5w9-ms-3",
+                                type: "mslearn",
+                                label: "Transactional Outbox pattern (Azure Architecture Center)",
+                                url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/transactional-outbox",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s5w9-prac-1",
+                                type: "practice",
+                                label: "Persistir Order e OutboxMessage na mesma transação no Azure SQL; criar Outbox Relay Worker (BackgroundService) para publicar eventos no tópico orders-events do Service Bus com assinaturas filtradas."
+                            }
+                        ]
+                    },
+                    {
+                        week: 10,
+                        title: "Idempotência de Consumidor, DLQ e Eventos Reativos (Event Grid + Functions)",
+                        tags: ["Inbox Pattern", "Deduplicação", "Dead-Letter Queue", "Azure Event Grid", "Azure Functions Isolated", "Claim Check"],
+                        tasks: [
+                            {
+                                id: "s5w10-alura-1",
+                                type: "alura",
+                                label: "Azure Functions: incorpore funções a uma loja virtual",
+                                url: "https://www.alura.com.br/busca?query=Azure+Functions%3A+incorpore+fun%C3%A7%C3%B5es+a+uma+loja+virtual",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s5w10-udemy-1",
+                                type: "udemy",
+                                label: "AZ-204 (Alan Rodrigues / Higor Barbosa) — módulos Azure Functions e Event Grid",
+                                url: "https://www.udemy.com/courses/search/?q=AZ-204+Azure+Functions+Event+Grid",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s5w10-ms-1",
+                                type: "mslearn",
+                                label: "Overview of Service Bus dead-letter queues (DLQ)",
+                                url: "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s5w10-ms-2",
+                                type: "mslearn",
+                                label: "Guide for running C# Azure Functions in the isolated worker model",
+                                url: "https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s5w10-ms-3",
+                                type: "mslearn",
+                                label: "Azure Event Grid overview",
+                                url: "https://learn.microsoft.com/en-us/azure/event-grid/overview",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s5w10-ms-4",
+                                type: "mslearn",
+                                label: "Claim-Check pattern (Azure Architecture Center)",
+                                url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s5w10-prac-1",
+                                type: "practice",
+                                label: "Implementar deduplicação por MessageId no consumidor de pagamentos; testar falhas e reprocessamento na DLQ; criar Azure Function (.NET Isolated) acionada por Event Grid ao salvar PDF no Blob Storage (Claim Check)."
+                            }
+                        ]
+                    }
+                ],
+                extras: [
+                    {
+                        id: "s5-extra-1",
+                        type: "extra",
+                        label: "Streaming de altíssimo volume: Particionamento, consumer groups e retenção no Azure Event Hubs",
+                        url: "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about",
+                        linkText: "Azure Event Hubs (MS Learn)"
+                    },
+                    {
+                        id: "s5-extra-2",
+                        type: "extra",
+                        label: "Orquestração de Sagas: Coordenação de processos distribuídos de longa duração com Durable Functions",
+                        url: "https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview",
+                        linkText: "Durable Functions (MS Learn)"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "Sprint 6: DevOps, IaC, Observabilidade e FinOps",
+                subtitle: "Semanas 11 e 12 • Azure Bicep modular, CI/CD multi-estágio, OpenTelemetry, Application Insights, k6, FinOps e C4",
+                weeks: [
+                    {
+                        week: 11,
+                        title: "Infraestrutura como Código (Bicep) e CI/CD Multi-estágio",
+                        tags: ["Azure Bicep", "IaC Modular", "GitHub Actions", "Azure DevOps", "Testcontainers CI"],
+                        tasks: [
+                            {
+                                id: "s6w11-alura-1",
+                                type: "alura",
+                                label: "Azure DevOps: pipelines de CI/CD",
+                                url: "https://www.alura.com.br/busca?query=Azure+DevOps%3A+pipelines+de+CI%2FCD",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s6w11-alura-2",
+                                type: "alura",
+                                label: "Testes em .NET: integre seus testes nos pipelines de CI/CD",
+                                url: "https://www.alura.com.br/busca?query=Testes+em+.NET%3A+integre+seus+testes+nos+pipelines",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s6w11-udemy-1",
+                                type: "udemy",
+                                label: "Azure Bicep — IaC completo (Alan Rodrigues) + Azure DevOps — CI/CD para .NET (Higor Barbosa)",
+                                url: "https://www.udemy.com/courses/search/?q=Azure+Bicep+Alan+Rodrigues",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s6w11-ms-1",
+                                type: "mslearn",
+                                label: "Bicep documentation & Learning Path",
+                                url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s6w11-ms-2",
+                                type: "mslearn",
+                                label: "Best practices for Bicep",
+                                url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/best-practices",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s6w11-ms-3",
+                                type: "mslearn",
+                                label: "Build and deploy .NET apps with GitHub Actions",
+                                url: "https://learn.microsoft.com/en-us/dotnet/devops/github-actions-overview",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s6w11-prac-1",
+                                type: "practice",
+                                label: "Criar templates Bicep modularizados (network, data, messaging, compute) para provisionar/destruir o ambiente via CLI e configurar pipeline CI/CD rodando Testcontainers no PR e deploy contínuo na main."
+                            }
+                        ]
+                    },
+                    {
+                        week: 12,
+                        title: "Observabilidade Distribuída, Teste de Carga e FinOps",
+                        tags: ["OpenTelemetry", "Serilog", "Application Insights", "Distributed Tracing", "k6", "FinOps", "Diagramas C4"],
+                        tasks: [
+                            {
+                                id: "s6w12-alura-1",
+                                type: "alura",
+                                label: "Gestão Cloud Azure: analise, monitore e otimize os custos na nuvem",
+                                url: "https://www.alura.com.br/busca?query=Gest%C3%A3o+Cloud+Azure%3A+analise%2C+monitore+e+otimize+os+custos",
+                                linkText: "Buscar na Alura"
+                            },
+                            {
+                                id: "s6w12-udemy-1",
+                                type: "udemy",
+                                label: "OpenTelemetry in .NET + AZ-204 (módulo Monitor & Troubleshooting)",
+                                url: "https://www.udemy.com/courses/search/?q=OpenTelemetry+in+.NET",
+                                linkText: "Buscar na Udemy"
+                            },
+                            {
+                                id: "s6w12-ms-1",
+                                type: "mslearn",
+                                label: ".NET observability with OpenTelemetry",
+                                url: "https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s6w12-ms-2",
+                                type: "mslearn",
+                                label: "Azure Monitor Application Insights for ASP.NET Core",
+                                url: "https://learn.microsoft.com/en-us/azure/azure-monitor/app/asp-net-core",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s6w12-ms-3",
+                                type: "mslearn",
+                                label: "Azure Cost Management + Billing best practices",
+                                url: "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/cost-mgt-best-practices",
+                                linkText: "Microsoft Learn"
+                            },
+                            {
+                                id: "s6w12-prac-1",
+                                type: "practice",
+                                label: "Instrumentar API, Outbox Worker e Function com OpenTelemetry (Application Map / TraceId ponta a ponta); rodar teste de carga com k6; configurar alertas de orçamento e publicar README com diagramas C4."
+                            }
+                        ]
+                    }
+                ],
+                extras: [
+                    {
+                        id: "s6-extra-1",
+                        type: "extra",
+                        label: "Terraform multi-cloud no Azure: Comparar sintaxe HCL com Bicep e Remote State no Azure Blob Storage",
+                        url: "https://www.alura.com.br/busca?query=Forma%C3%A7%C3%A3o+Infraestrutura+como+C%C3%B3digo+Terraform+na+Azure",
+                        linkText: "Alura: Terraform na Azure"
+                    },
+                    {
+                        id: "s6-extra-2",
+                        type: "extra",
+                        label: "Trilha Oficial Preparatória AZ-204: Resolver simulados e laboratórios gratuitos da certificação Microsoft",
+                        url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/",
+                        linkText: "Certificação AZ-204 (MS Learn)"
+                    }
+                ]
+            }
+        ];
+
+        // Chave obrigatória de armazenamento no localStorage
+        const STORAGE_KEY = "checklist_dotnet_azure_12w_v1";
+
+        // Estado persistido da aplicação
+        let appState = {
+            completedTasks: {},      // { taskId: true }
+            weekCompletedDates: {},  // { weekNum: "03/12/2026" }
+            notes: {},               // { weekNum: "Anotações..." }
+            collapsedSprints: {},    // { sprintId: true/false }
+            openNotes: {},           // { weekNum: true/false }
+            theme: "dark",
+            lastSaved: null
+        };
+
+        // Filtros ativos
+        let filters = {
+            search: "",
+            sprint: "all",
+            status: "all",
+            type: "all"
+        };
+
+        // Elementos DOM principais
+        const roadmapContainer = document.getElementById("roadmapContainer");
+        const emptyState = document.getElementById("emptyState");
+        const searchInput = document.getElementById("searchInput");
+        const btnClearSearch = document.getElementById("btnClearSearch");
+        const filterSprint = document.getElementById("filterSprint");
+        const filterStatus = document.getElementById("filterStatus");
+        const filterType = document.getElementById("filterType");
+
+        /**
+         * Carrega o estado salvo do localStorage com proteção contra erros
+         */
+        function loadState() {
+            try {
+                const savedRaw = localStorage.getItem(STORAGE_KEY);
+                if (savedRaw) {
+                    const parsed = JSON.parse(savedRaw);
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        completedTasks: parsed.completedTasks || {},
+                        weekCompletedDates: parsed.weekCompletedDates || {},
+                        notes: parsed.notes || {},
+                        collapsedSprints: parsed.collapsedSprints || {},
+                        openNotes: parsed.openNotes || {}
+                    };
+                }
+            } catch (err) {
+                console.error("Falha ao ler localStorage:", err);
+            }
+            applyTheme(appState.theme || "dark");
+        }
+
+        /**
+         * Persiste o estado atual no localStorage e atualiza o indicador visual
+         */
+        function saveState() {
+            try {
+                const now = new Date();
+                appState.lastSaved = now.toLocaleTimeString("pt-BR", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit"
+                });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                const lastSavedEl = document.getElementById("statLastSaved");
+                if (lastSavedEl) {
+                    lastSavedEl.textContent = `Salvo às ${appState.lastSaved}`;
+                }
+            } catch (err) {
+                console.error("Falha ao salvar no localStorage:", err);
+                showToast("Erro ao salvar dados no navegador.", true);
+            }
+        }
+
+        /**
+         * Alterna o tema dark/light na raiz do documento
+         */
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            if (theme === "dark") {
+                html.classList.add("dark");
+            } else {
+                html.classList.remove("dark");
+            }
+            appState.theme = theme;
+        }
+
+        /**
+         * Notificação Toast não-bloqueante
+         */
+        let toastTimer;
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMessage");
+            const toastIcon = document.getElementById("toastIcon");
+
+            toastMsg.textContent = msg;
+            toastIcon.className = isError ? "text-rose-400" : "text-emerald-400";
+
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+
+        /**
+         * Verifica se todas as tarefas obrigatórias de uma semana estão concluídas
+         */
+        function isWeekCompleted(weekObj) {
+            return weekObj.tasks.length > 0 && weekObj.tasks.every(t => !!appState.completedTasks[t.id]);
+        }
+
+        /**
+         * Escapa caracteres especiais para evitar problemas com <T>, <char> e textos livres
+         */
+        function escapeHtml(text) {
+            if (!text) return "";
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /**
+         * Atualiza todas as estatísticas do Dashboard e os mini-cards dos Sprints
+         */
+        function updateDashboard() {
+            let reqTotal = 0, reqDone = 0;
+            let weeksDone = 0;
+            let nextWeekInfo = null;
+
+            let aluraTotal = 0, aluraDone = 0;
+            let udemyTotal = 0, udemyDone = 0;
+            let msTotal = 0, msDone = 0;
+            let labTotal = 0, labDone = 0;
+            let extraTotal = 0, extraDone = 0;
+
+            const sprintSummaries = [];
+
+            ROADMAP_12W_DATA.forEach(sprint => {
+                let sReqTotal = 0;
+                let sReqDone = 0;
+
+                sprint.weeks.forEach(w => {
+                    const done = isWeekCompleted(w);
+                    if (done) {
+                        weeksDone++;
+                    } else if (!nextWeekInfo) {
+                        nextWeekInfo = `Semana ${w.week} (Sprint ${sprint.id})`;
+                    }
+
+                    w.tasks.forEach(t => {
+                        reqTotal++;
+                        sReqTotal++;
+                        const checked = !!appState.completedTasks[t.id];
+                        if (checked) {
+                            reqDone++;
+                            sReqDone++;
+                        }
+
+                        if (t.type === "alura") {
+                            aluraTotal++;
+                            if (checked) aluraDone++;
+                        } else if (t.type === "udemy") {
+                            udemyTotal++;
+                            if (checked) udemyDone++;
+                        } else if (t.type === "mslearn") {
+                            msTotal++;
+                            if (checked) msDone++;
+                        } else if (t.type === "practice") {
+                            labTotal++;
+                            if (checked) labDone++;
+                        }
+                    });
+                });
+
+                // Contabiliza Extras separadamente (não afeta o progresso obrigatório)
+                (sprint.extras || []).forEach(ex => {
+                    extraTotal++;
+                    if (appState.completedTasks[ex.id]) {
+                        extraDone++;
+                    }
+                });
+
+                const pct = sReqTotal > 0 ? Math.round((sReqDone / sReqTotal) * 100) : 0;
+                sprintSummaries.push({
+                    id: sprint.id,
+                    weeksLabel: `Sem. ${sprint.weeks[0].week}–${sprint.weeks[sprint.weeks.length - 1].week}`,
+                    pct,
+                    done: sReqDone,
+                    total: sReqTotal
+                });
+            });
+
+            const overallPct = reqTotal > 0 ? Math.round((reqDone / reqTotal) * 100) : 0;
+
+            document.getElementById("statOverallPercent").textContent = `${overallPct}%`;
+            document.getElementById("statRequiredRatio").textContent = `(${reqDone}/${reqTotal} obrigatórios)`;
+            document.getElementById("statOverallBar").style.width = `${overallPct}%`;
+
+            document.getElementById("statWeeksDone").textContent = weeksDone;
+            const nextHintEl = document.getElementById("statNextWeekHint");
+            if (weeksDone === 12) {
+                nextHintEl.textContent = "Parabéns! Todas as 12 semanas concluídas!";
+                nextHintEl.className = "mt-3 text-xs font-semibold text-emerald-600 dark:text-emerald-400 truncate";
+            } else {
+                nextHintEl.textContent = `Próxima: ${nextWeekInfo}`;
+                nextHintEl.className = "mt-3 text-xs text-slate-500 dark:text-slate-400 truncate";
+            }
+
+            document.getElementById("statAluraCount").textContent = `Alura: ${aluraDone}/${aluraTotal}`;
+            document.getElementById("statUdemyCount").textContent = `Udemy: ${udemyDone}/${udemyTotal}`;
+            document.getElementById("statMsLearnCount").textContent = `MS Learn: ${msDone}/${msTotal}`;
+            document.getElementById("statLabCount").textContent = `Prática: ${labDone}/${labTotal}`;
+
+            document.getElementById("statExtrasDone").textContent = extraDone;
+            document.getElementById("statExtrasTotal").textContent = `/ ${extraTotal} bônus`;
+
+            // Renderiza cards de navegação rápida por Sprint
+            const sprintMiniCards = document.getElementById("sprintMiniCards");
+            sprintMiniCards.innerHTML = sprintSummaries.map(s => `
+                <button onclick="jumpToSprint(${s.id})" class="text-left p-2.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/70 hover:border-sky-500/50 transition group">
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-500 transition">Sprint ${s.id}</span>
+                        <span class="font-mono font-bold ${s.pct === 100 ? 'text-emerald-500' : 'text-slate-500 dark:text-slate-400'}">${s.pct}%</span>
+                    </div>
+                    <div class="text-[11px] font-mono text-slate-400 dark:text-slate-500 mb-1.5">${s.weeksLabel}</div>
+                    <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                        <div class="${s.pct === 100 ? 'bg-emerald-500' : 'bg-sky-500'} h-1.5 rounded-full transition-all duration-300" style="width: ${s.pct}%"></div>
+                    </div>
+                </button>
+            `).join("");
+        }
+
+        /**
+         * Navega suavemente até o Sprint selecionado e garante que esteja aberto
+         */
+        window.jumpToSprint = function(sprintId) {
+            if (filters.sprint !== "all" && filters.sprint !== String(sprintId)) {
+                filters.sprint = "all";
+                filterSprint.value = "all";
+            }
+            appState.collapsedSprints[sprintId] = false;
+            saveState();
+            renderRoadmap();
+            const el = document.getElementById(`sprint-section-${sprintId}`);
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        };
+
+        /**
+         * Retorna badge colorido por tipo de tarefa
+         */
+        function getBadgeHTML(type) {
+            switch (type) {
+                case "alura":
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">Alura</span>`;
+                case "udemy":
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30">Udemy</span>`;
+                case "mslearn":
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30">Microsoft Learn</span>`;
+                case "practice":
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">Prática / Projeto</span>`;
+                case "extra":
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">Extra (Opcional)</span>`;
+                default:
+                    return "";
+            }
+        }
+
+        /**
+         * Renderiza link(s) externo(s) de uma tarefa ou item extra
+         */
+        function getTaskLinksHTML(task) {
+            if (!task.url) return "";
+            let links = `
+                <a href="${task.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                   class="inline-flex items-center gap-1 mt-1.5 mr-2 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-sky-500/15 dark:bg-slate-800/90 dark:hover:bg-sky-500/20 text-slate-700 hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-300 border border-slate-200 dark:border-slate-700/80 transition">
+                    <span>${escapeHtml(task.linkText || "Acessar recurso")}</span>
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                    </svg>
+                </a>
+            `;
+            if (task.secondaryUrl) {
+                links += `
+                    <a href="${task.secondaryUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                       class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 hover:bg-cyan-500/15 dark:bg-slate-800/90 dark:hover:bg-cyan-500/20 text-slate-700 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-300 border border-slate-200 dark:border-slate-700/80 transition">
+                        <span>${escapeHtml(task.secondaryText || "Material complementar")}</span>
+                        <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                        </svg>
+                    </a>
+                `;
+            }
+            return `<div class="flex flex-wrap">${links}</div>`;
+        }
+
+        /**
+         * Renderiza todo o roadmap aplicando os filtros combináveis
+         */
+        function renderRoadmap() {
+            const query = filters.search.trim().toLowerCase();
+            let visibleSprints = 0;
+
+            const html = ROADMAP_12W_DATA.map(sprint => {
+                if (filters.sprint !== "all" && String(sprint.id) !== filters.sprint) {
+                    return "";
+                }
+
+                // Filtra semanas do Sprint (ocultadas se filtro de tipo for exclusivamente 'extra')
+                const filteredWeeks = filters.type === "extra" ? [] : sprint.weeks.map(w => {
+                    const weekDone = isWeekCompleted(w);
+
+                    if (filters.status === "completed" && !weekDone) return null;
+                    if (filters.status === "pending" && weekDone) return null;
+
+                    const matchingTasks = w.tasks.filter(t => {
+                        if (filters.type !== "all" && t.type !== filters.type) return false;
+                        if (!query) return true;
+
+                        const inLabel = t.label.toLowerCase().includes(query);
+                        const inWeek = w.title.toLowerCase().includes(query) || `semana ${w.week}`.includes(query);
+                        const inTags = w.tags.some(tag => tag.toLowerCase().includes(query));
+                        const inNote = (appState.notes[w.week] || "").toLowerCase().includes(query);
+                        return inLabel || inWeek || inTags || inNote;
+                    });
+
+                    if (matchingTasks.length === 0) return null;
+
+                    return {
+                        ...w,
+                        visibleTasks: matchingTasks,
+                        isDone: weekDone
+                    };
+                }).filter(Boolean);
+
+                // Filtra os Extras Opcionais do Sprint
+                const showExtrasByType = filters.type === "all" || filters.type === "extra";
+                const matchingExtras = showExtrasByType ? (sprint.extras || []).filter(ex => {
+                    const exDone = !!appState.completedTasks[ex.id];
+                    if (filters.status === "completed" && !exDone) return false;
+                    if (filters.status === "pending" && exDone) return false;
+                    if (!query) return true;
+                    return ex.label.toLowerCase().includes(query) || `sprint ${sprint.id}`.includes(query);
+                }) : [];
+
+                if (filteredWeeks.length === 0 && matchingExtras.length === 0) {
+                    return "";
+                }
+
+                visibleSprints++;
+
+                // Calcula progresso obrigatório do Sprint
+                let sprintReqTotal = 0;
+                let sprintReqDone = 0;
+                sprint.weeks.forEach(w => {
+                    w.tasks.forEach(t => {
+                        sprintReqTotal++;
+                        if (appState.completedTasks[t.id]) sprintReqDone++;
+                    });
+                });
+                const sprintPct = sprintReqTotal > 0 ? Math.round((sprintReqDone / sprintReqTotal) * 100) : 0;
+                const isCollapsed = !!appState.collapsedSprints[sprint.id];
+
+                // HTML das semanas
+                const weeksHTML = filteredWeeks.map(w => {
+                    const totalW = w.tasks.length;
+                    const doneW = w.tasks.filter(t => appState.completedTasks[t.id]).length;
+                    const compDate = appState.weekCompletedDates[w.week];
+                    const hasNote = !!(appState.notes[w.week] && appState.notes[w.week].trim().length > 0);
+                    const isNoteOpen = !!appState.openNotes[w.week] || hasNote;
+
+                    return `
+                        <article class="rounded-2xl border transition-all duration-200 ${
+                            w.isDone
+                                ? 'bg-emerald-50/40 dark:bg-emerald-950/15 border-emerald-200 dark:border-emerald-800/60'
+                                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                        } p-4 sm:p-5 flex flex-col justify-between shadow-sm">
+                            <div>
+                                <!-- Topo do Card da Semana -->
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold ${
+                                            w.isDone
+                                                ? 'bg-emerald-500 text-white'
+                                                : 'bg-slate-900 dark:bg-slate-800 text-white dark:text-sky-400'
+                                        }">
+                                            Semana ${String(w.week).padStart(2, '0')}
+                                        </span>
+                                        ${w.isDone ? `
+                                            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                                                </svg>
+                                                Concluída ${compDate ? `em ${compDate}` : ''}
+                                            </span>
+                                        ` : `
+                                            <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+                                                ${doneW}/${totalW} itens
+                                            </span>
+                                        `}
+                                    </div>
+
+                                    <button onclick="toggleWholeWeek(${w.week})"
+                                        class="text-xs px-2.5 py-1 rounded-lg border transition shrink-0 ${
+                                            w.isDone
+                                                ? 'border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40'
+                                                : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-500/40'
+                                        }">
+                                        ${w.isDone ? 'Reabrir' : 'Concluir semana'}
+                                    </button>
+                                </div>
+
+                                <!-- Título e Tags -->
+                                <h3 class="text-base font-bold text-slate-900 dark:text-white mt-3">
+                                    ${escapeHtml(w.title)}
+                                </h3>
+                                <div class="flex flex-wrap gap-1.5 mt-2">
+                                    ${w.tags.map(tag => `
+                                        <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300">
+                                            ${escapeHtml(tag)}
+                                        </span>
+                                    `).join("")}
+                                </div>
+
+                                <!-- Lista de Tarefas Obrigatórias (Alura, Udemy, MS Learn, Prática) -->
+                                <div class="mt-4 space-y-2 border-t border-slate-100 dark:border-slate-800/80 pt-3.5">
+                                    ${w.visibleTasks.map(task => {
+                                        const isChecked = !!appState.completedTasks[task.id];
+                                        const isPractice = task.type === "practice";
+                                        return `
+                                            <div class="p-2.5 rounded-xl transition ${
+                                                isPractice
+                                                    ? 'bg-emerald-500/[0.04] dark:bg-emerald-500/[0.06] border border-emerald-500/20'
+                                                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 border border-transparent'
+                                            }">
+                                                <label class="flex items-start gap-3 cursor-pointer select-none group">
+                                                    <input type="checkbox"
+                                                        class="task-checkbox mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 text-sky-500 focus:ring-sky-500/40 bg-white dark:bg-slate-950 cursor-pointer shrink-0"
+                                                        ${isChecked ? "checked" : ""}
+                                                        onchange="toggleTask('${task.id}', ${w.week})">
+                                                    <div class="task-content flex-1 min-w-0">
+                                                        <div class="flex items-center gap-2 mb-1">
+                                                            ${getBadgeHTML(task.type)}
+                                                        </div>
+                                                        <p class="task-title text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug group-hover:text-slate-950 dark:group-hover:text-white transition">
+                                                            ${escapeHtml(task.label)}
+                                                        </p>
+                                                    </div>
+                                                </label>
+                                                ${task.url ? `<div class="pl-7">${getTaskLinksHTML(task)}</div>` : ''}
+                                            </div>
+                                        `;
+                                    }).join("")}
+                                </div>
+                            </div>
+
+                            <!-- Diário de Bordo / Anotações Pessoais da Semana -->
+                            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                                <button onclick="toggleNoteArea(${w.week})" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-sky-600 dark:hover:text-sky-400 transition">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+                                    </svg>
+                                    <span>${hasNote ? 'Diário de bordo (com anotações salvas)' : 'Abrir diário de bordo / links GitHub'}</span>
+                                </button>
+                                <div id="note-box-${w.week}" class="${isNoteOpen ? 'block' : 'hidden'} mt-2">
+                                    <textarea
+                                        rows="2"
+                                        placeholder="Anote aqui o link do repositório GitHub, comandos Azure CLI, insights ou dúvidas da semana..."
+                                        oninput="updateWeekNote(${w.week}, this.value)"
+                                        class="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition resize-y"
+                                    >${escapeHtml(appState.notes[w.week] || "")}</textarea>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+                // HTML da seção de Assuntos Extras Opcionais do Sprint
+                const extrasHTML = matchingExtras.length > 0 ? `
+                    <div class="mx-4 sm:mx-5 mb-5 p-4 rounded-2xl border border-amber-300/70 dark:border-amber-800/60 bg-amber-50/50 dark:bg-amber-950/15">
+                        <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <span class="p-1.5 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h4 class="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-300">
+                                        Assuntos Extras do Sprint ${sprint.id} (Opcionais / Bônus)
+                                    </h4>
+                                    <p class="text-[11px] text-amber-700/80 dark:text-amber-400/80">
+                                        Conteúdos complementares para aprofundamento caso sobre tempo na semana (não penalizam seu progresso obrigatório).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            ${matchingExtras.map(ex => {
+                                const isChecked = !!appState.completedTasks[ex.id];
+                                return `
+                                    <div class="p-3 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-amber-200/80 dark:border-amber-900/50 flex flex-col justify-between">
+                                        <label class="flex items-start gap-2.5 cursor-pointer select-none group">
+                                            <input type="checkbox"
+                                                class="task-checkbox mt-0.5 w-4 h-4 rounded border-amber-400 dark:border-amber-700 text-amber-500 focus:ring-amber-500/40 bg-white dark:bg-slate-950 cursor-pointer shrink-0"
+                                                ${isChecked ? "checked" : ""}
+                                                onchange="toggleExtraTask('${ex.id}')">
+                                            <div class="task-content flex-1 min-w-0">
+                                                <div class="mb-1">${getBadgeHTML("extra")}</div>
+                                                <p class="task-title text-xs text-slate-700 dark:text-slate-200 leading-snug">
+                                                    ${escapeHtml(ex.label)}
+                                                </p>
+                                            </div>
+                                        </label>
+                                        ${ex.url ? `<div class="pl-6 mt-1">${getTaskLinksHTML(ex)}</div>` : ''}
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                ` : "";
+
+                return `
+                    <div id="sprint-section-${sprint.id}" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/60 dark:bg-slate-900/40 overflow-hidden">
+                        <!-- Cabeçalho Accordion do Sprint -->
+                        <button onclick="toggleSprintCollapse(${sprint.id})" class="w-full px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-850 transition text-left">
+                            <div class="flex items-start sm:items-center gap-3">
+                                <div class="mt-0.5 sm:mt-0 p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : 'rotate-0'}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                                        ${escapeHtml(sprint.title)}
+                                    </h2>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        ${escapeHtml(sprint.subtitle)}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 self-end sm:self-center shrink-0">
+                                <div class="text-right">
+                                    <span class="text-xs font-mono font-bold ${sprintPct === 100 ? 'text-emerald-500' : 'text-sky-600 dark:text-sky-400'}">
+                                        ${sprintReqDone}/${sprintReqTotal} obrigatórios (${sprintPct}%)
+                                    </span>
+                                    <div class="w-32 bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 mt-1 overflow-hidden">
+                                        <div class="${sprintPct === 100 ? 'bg-emerald-500' : 'bg-sky-500'} h-1.5 rounded-full transition-all duration-300" style="width: ${sprintPct}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- Corpo do Sprint -->
+                        <div class="${isCollapsed ? 'hidden' : 'block'} border-t border-slate-200 dark:border-slate-800">
+                            ${weeksHTML ? `
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 sm:p-5">
+                                    ${weeksHTML}
+                                </div>
+                            ` : ''}
+                            ${extrasHTML}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            roadmapContainer.innerHTML = html;
+            emptyState.classList.toggle("hidden", visibleSprints > 0);
+        }
+
+        /**
+         * Marca ou desmarca uma tarefa obrigatória de uma semana
+         */
+        window.toggleTask = function(taskId, weekNum) {
+            if (appState.completedTasks[taskId]) {
+                delete appState.completedTasks[taskId];
+            } else {
+                appState.completedTasks[taskId] = true;
+            }
+
+            const weekObj = findWeekByNumber(weekNum);
+            if (weekObj) {
+                if (isWeekCompleted(weekObj)) {
+                    if (!appState.weekCompletedDates[weekNum]) {
+                        appState.weekCompletedDates[weekNum] = new Date().toLocaleDateString("pt-BR");
+                        showToast(`Semana ${weekNum} concluída! Excelente evolução.`);
+                    }
+                } else {
+                    delete appState.weekCompletedDates[weekNum];
+                }
+            }
+
+            saveState();
+            updateDashboard();
+            renderRoadmap();
+        };
+
+        /**
+         * Marca ou desmarca um item Extra Opcional
+         */
+        window.toggleExtraTask = function(extraId) {
+            if (appState.completedTasks[extraId]) {
+                delete appState.completedTasks[extraId];
+            } else {
+                appState.completedTasks[extraId] = true;
+                showToast("Item extra concluído! Bônus registrado.");
+            }
+            saveState();
+            updateDashboard();
+            renderRoadmap();
+        };
+
+        /**
+         * Marca ou desmarca todos os itens obrigatórios de uma semana
+         */
+        window.toggleWholeWeek = function(weekNum) {
+            const weekObj = findWeekByNumber(weekNum);
+            if (!weekObj) return;
+
+            const currentlyDone = isWeekCompleted(weekObj);
+            if (currentlyDone) {
+                weekObj.tasks.forEach(t => delete appState.completedTasks[t.id]);
+                delete appState.weekCompletedDates[weekNum];
+            } else {
+                weekObj.tasks.forEach(t => {
+                    appState.completedTasks[t.id] = true;
+                });
+                appState.weekCompletedDates[weekNum] = new Date().toLocaleDateString("pt-BR");
+                showToast(`Semana ${weekNum} marcada como concluída!`);
+            }
+
+            saveState();
+            updateDashboard();
+            renderRoadmap();
+        };
+
+        /**
+         * Abre ou fecha o diário de bordo de uma semana
+         */
+        window.toggleNoteArea = function(weekNum) {
+            const box = document.getElementById(`note-box-${weekNum}`);
+            if (!box) return;
+            const willOpen = box.classList.contains("hidden");
+            appState.openNotes[weekNum] = willOpen;
+            box.classList.toggle("hidden");
+            if (willOpen) {
+                const textarea = box.querySelector("textarea");
+                if (textarea) textarea.focus();
+            }
+            saveState();
+        };
+
+        /**
+         * Atualiza anotação da semana em tempo real
+         */
+        window.updateWeekNote = function(weekNum, value) {
+            appState.notes[weekNum] = value;
+            saveState();
+        };
+
+        /**
+         * Expande ou recolhe um Sprint
+         */
+        window.toggleSprintCollapse = function(sprintId) {
+            appState.collapsedSprints[sprintId] = !appState.collapsedSprints[sprintId];
+            saveState();
+            renderRoadmap();
+        };
+
+        /**
+         * Busca semana pelo número (1 a 12)
+         */
+        function findWeekByNumber(weekNum) {
+            for (const sprint of ROADMAP_12W_DATA) {
+                const found = sprint.weeks.find(w => w.week === weekNum);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // ================= EVENTOS DE CONTROLE =================
+
+        document.getElementById("btnThemeToggle").addEventListener("click", () => {
+            const nextTheme = appState.theme === "dark" ? "light" : "dark";
+            applyTheme(nextTheme);
+            saveState();
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+            ROADMAP_12W_DATA.forEach(s => { appState.collapsedSprints[s.id] = false; });
+            saveState();
+            renderRoadmap();
+        });
+
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+            ROADMAP_12W_DATA.forEach(s => { appState.collapsedSprints[s.id] = true; });
+            saveState();
+            renderRoadmap();
+        });
+
+        searchInput.addEventListener("input", (e) => {
+            filters.search = e.target.value;
+            btnClearSearch.classList.toggle("hidden", !filters.search);
+            renderRoadmap();
+        });
+
+        btnClearSearch.addEventListener("click", () => {
+            filters.search = "";
+            searchInput.value = "";
+            btnClearSearch.classList.add("hidden");
+            renderRoadmap();
+        });
+
+        filterSprint.addEventListener("change", (e) => {
+            filters.sprint = e.target.value;
+            renderRoadmap();
+        });
+
+        filterStatus.addEventListener("change", (e) => {
+            filters.status = e.target.value;
+            renderRoadmap();
+        });
+
+        filterType.addEventListener("change", (e) => {
+            filters.type = e.target.value;
+            renderRoadmap();
+        });
+
+        document.getElementById("btnResetFilters").addEventListener("click", () => {
+            filters = { search: "", sprint: "all", status: "all", type: "all" };
+            searchInput.value = "";
+            btnClearSearch.classList.add("hidden");
+            filterSprint.value = "all";
+            filterStatus.value = "all";
+            filterType.value = "all";
+            renderRoadmap();
+        });
+
+        // Exportar Backup JSON
+        document.getElementById("btnExport").addEventListener("click", () => {
+            try {
+                const payload = {
+                    exportedAt: new Date().toISOString(),
+                    app: "Roadmap Intensivo 12 Semanas - .NET, SQL Server & Azure",
+                    data: appState
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                const stamp = new Date().toISOString().slice(0, 10);
+                a.href = url;
+                a.download = `roadmap-12semanas-dotnet-azure-${stamp}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("Backup JSON exportado com sucesso!");
+            } catch (err) {
+                console.error(err);
+                showToast("Erro ao exportar backup.", true);
+            }
+        });
+
+        // Importar Backup JSON
+        document.getElementById("inputImport").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    const imported = parsed.data ? parsed.data : parsed;
+                    if (!imported || typeof imported.completedTasks !== "object") {
+                        throw new Error("Estrutura JSON inválida");
+                    }
+
+                    appState = {
+                        ...appState,
+                        completedTasks: imported.completedTasks || {},
+                        weekCompletedDates: imported.weekCompletedDates || {},
+                        notes: imported.notes || {},
+                        collapsedSprints: imported.collapsedSprints || {},
+                        openNotes: imported.openNotes || {}
+                    };
+
+                    saveState();
+                    updateDashboard();
+                    renderRoadmap();
+                    showToast("Progresso restaurado do arquivo JSON!");
+                } catch (err) {
+                    console.error(err);
+                    showToast("Arquivo JSON inválido ou incompatível.", true);
+                } finally {
+                    e.target.value = "";
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        // Modal de Reset
+        const resetModal = document.getElementById("resetModal");
+        document.getElementById("btnOpenResetModal").addEventListener("click", () => {
+            resetModal.classList.remove("hidden");
+            resetModal.classList.add("flex");
+        });
+
+        document.getElementById("btnCancelReset").addEventListener("click", () => {
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+        });
+
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+            appState.completedTasks = {};
+            appState.weekCompletedDates = {};
+            appState.notes = {};
+            appState.openNotes = {};
+            saveState();
+            updateDashboard();
+            renderRoadmap();
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+            showToast("Checklist resetado com sucesso.");
+        });
+
+        resetModal.addEventListener("click", (e) => {
+            if (e.target === resetModal) {
+                resetModal.classList.add("hidden");
+                resetModal.classList.remove("flex");
+            }
+        });
+
+        // Inicialização
+        window.addEventListener("DOMContentLoaded", () => {
+            loadState();
+            updateDashboard();
+            renderRoadmap();
+            if (appState.lastSaved) {
+                document.getElementById("statLastSaved").textContent = `Último save: ${appState.lastSaved}`;
+            }
+        });
+    </script>
+</body>
+</html>

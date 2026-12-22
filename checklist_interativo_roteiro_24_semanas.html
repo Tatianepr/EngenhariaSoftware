@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roteiro 24 Semanas — .NET, C#, SQL Server & Azure</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Inter e JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            950: '#080c14'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+        .task-checkbox:checked + .task-content .task-title {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-sky-500/30 selection:text-sky-700 dark:selection:text-sky-200">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="p-2.5 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 text-white shadow-lg shadow-sky-500/20 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                Roadmap Engenharia .NET & Azure
+                            </h1>
+                            <span class="px-2 py-0.5 text-xs font-mono font-bold rounded-md bg-sky-500/15 text-sky-700 dark:text-sky-400 border border-sky-500/30">
+                                24 Semanas • 6 Fases
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            C# Moderno • SQL Server • Clean Architecture • Microsoft Azure • Persistência automática em <span class="font-mono text-emerald-600 dark:text-emerald-400">Cookies</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button id="btnThemeToggle" class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                        ☀️ Tema Claro
+                    </button>
+                    <span id="saveStatus" class="text-[11px] font-mono text-slate-500 dark:text-slate-400 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        Salvo no navegador
+                    </span>
+                    <button id="btnExportJson" class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-emerald-600 dark:text-emerald-400 transition">
+                        Exportar JSON
+                    </button>
+                    <label class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-sky-600 dark:text-sky-400 transition cursor-pointer">
+                        Importar JSON
+                        <input type="file" id="inputImportJson" accept=".json" class="hidden">
+                    </label>
+                    <button id="btnExpandAll" class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-sky-600 dark:text-sky-400 transition">
+                        Expandir tudo
+                    </button>
+                    <button id="btnCollapseAll" class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition">
+                        Recolher tudo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Dashboard Superior -->
+        <section aria-label="Dashboard de Progresso" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Percentual Geral -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Percentual Geral</span>
+                        <span class="p-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-2.5 flex items-baseline gap-2">
+                        <span id="statPct" class="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">0%</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">concluído</span>
+                    </div>
+                    <div class="mt-3 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                        <div id="progressBar" class="bg-gradient-to-r from-sky-500 via-blue-500 to-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Tarefas Concluídas -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tarefas Concluídas</span>
+                        <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-2.5 flex items-baseline gap-2">
+                        <span id="statDone" class="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">0 / 0</span>
+                    </div>
+                    <p id="statWeeks" class="mt-3 text-xs text-slate-500 dark:text-slate-400">0 / 24 semanas concluídas</p>
+                </div>
+
+                <!-- Cursos Alura / Udemy -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cursos (Alura / Udemy)</span>
+                        <span class="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-2.5 flex items-baseline gap-2">
+                        <span id="statCourses" class="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">0 / 0</span>
+                    </div>
+                    <div class="mt-3 flex items-center gap-2 text-[11px] font-mono">
+                        <span id="statAlura" class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-700 dark:text-cyan-300">Alura: 0/0</span>
+                        <span id="statUdemy" class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-700 dark:text-purple-300">Udemy: 0/0</span>
+                    </div>
+                </div>
+
+                <!-- Laboratórios Práticos -->
+                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Laboratórios Práticos</span>
+                        <span class="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="mt-2.5 flex items-baseline gap-2">
+                        <span id="statLabs" class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 font-mono">0 / 24</span>
+                    </div>
+                    <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">Projeto: Orders & Payments</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Ferramentas: Busca, Filtros e Zerar -->
+        <section aria-label="Filtros" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="md:col-span-5 relative">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Buscar por Span, Dapper, Polly, Outbox, Bicep, k6..."
+                        class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+                </div>
+
+                <div class="md:col-span-3">
+                    <select id="filterPhase" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+                        <option value="all">Todas as Fases (1 a 6)</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <select id="filterStatus" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+                        <option value="all">Status: Todos</option>
+                        <option value="pending">Pendentes</option>
+                        <option value="done">Concluídos</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2 flex justify-end">
+                    <button id="btnOpenReset" class="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 transition">
+                        Zerar Progresso
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container das Fases e Semanas -->
+        <section id="appContainer" class="space-y-5"></section>
+
+        <!-- Estado Vazio -->
+        <div id="emptyState" class="hidden text-center py-14 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <p class="text-slate-600 dark:text-slate-300 font-semibold">Nenhum item encontrado para os filtros aplicados.</p>
+            <button id="btnClearFilters" class="mt-3 px-4 py-2 text-xs font-medium rounded-xl bg-sky-500 hover:bg-sky-600 text-white transition">
+                Limpar Filtros
+            </button>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="max-w-7xl mx-auto px-4 py-8 text-center text-xs text-slate-500 dark:text-slate-500">
+        Roteiro Completo 24 Semanas • Engenharia de Software (.NET, C#, SQL Server & Azure) • Persistência em Cookies (`ck_24w_dotnet_azure_v3`)
+    </footer>
+
+    <!-- Modal de Confirmação de Reset (sem confirm() nativo) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 dark:bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Zerar todo o progresso?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Todos os checkboxes marcados e anotações pessoais salvos no cookie serão apagados permanentemente.
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="btnCancelReset" class="px-4 py-2 text-xs font-medium rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                    Cancelar
+                </button>
+                <button id="btnConfirmReset" class="px-4 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition">
+                    Sim, zerar tudo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-xl border border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toastMsg">Salvo!</span>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = "ck_24w_dotnet_azure_v3";
+
+        const ROADMAP_24W = [
+            {
+                id: 1,
+                title: "Fase 1: Engenharia Moderna com C# e .NET",
+                subtitle: "Semanas 1 a 4 • Memória, assincronismo, Minimal APIs e testes unitários",
+                weeks: [
+                    {
+                        num: 1,
+                        title: "C# Moderno e Gestão de Memória",
+                        tags: ["Span<T>", "Memory<T>", "NRT", "BenchmarkDotNet"],
+                        items: [
+                            { id: "w1-a1", type: "alura", text: ".NET: gerenciamento de memória para otimização de performance + C# LINQ", url: "https://www.alura.com.br/curso-online-chsharp-linq-explorando-ferramentas-consulta" },
+                            { id: "w1-u1", type: "udemy", text: "C# Completo — Nelio Alves (revisão de coleções e generics)", url: "https://www.udemy.com/course/programacao-orientada-a-objetos-csharp/" },
+                            { id: "w1-m1", type: "ms", text: "Memory and Span usage guidelines", url: "https://learn.microsoft.com/en-us/dotnet/standard/memory-and-spans/memory-t-usage-guidelines" },
+                            { id: "w1-l1", type: "lab", text: "Criar parser de CSV de pedidos com ReadOnlySpan<char> sem alocação de strings + BenchmarkDotNet." }
+                        ]
+                    },
+                    {
+                        num: 2,
+                        title: "Assincronismo Real e Paralelismo",
+                        tags: ["async/await", "ValueTask", "CancellationToken", "Channel<T>"],
+                        items: [
+                            { id: "w2-a1", type: "alura", text: "C# Async: programação assíncrona + Paralelismo no mundo real", url: "https://www.alura.com.br/curso-online-csharp-async-recursos-programacao-assincrona-projetos" },
+                            { id: "w2-m1", type: "ms", text: "System.Threading.Channels & Async/Await", url: "https://learn.microsoft.com/en-us/dotnet/core/extensions/channels" },
+                            { id: "w2-l1", type: "lab", text: "Pipeline produtor/consumidor assíncrono usando Channel<T> com propagação de CancellationToken." }
+                        ]
+                    },
+                    {
+                        num: 3,
+                        title: "ASP.NET Core Moderno e Contratos",
+                        tags: ["Minimal APIs", "ProblemDetails", "OpenAPI", "DI"],
+                        items: [
+                            { id: "w3-u1", type: "udemy", text: "Curso Web API ASP.NET Core Essencial — Macoratti", url: "https://www.udemy.com/course/curso-web-api-asp-net-core-essencial/" },
+                            { id: "w3-m1", type: "ms", text: "Minimal APIs overview & ASP.NET Core Best Practices", url: "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/overview" },
+                            { id: "w3-l1", type: "lab", text: "API inicial POST /orders e GET /orders/{id} com Minimal APIs, ProblemDetails (RFC 9457) e OpenAPI." }
+                        ]
+                    },
+                    {
+                        num: 4,
+                        title: "Qualidade e Testes Unitários",
+                        tags: ["xUnit", "NSubstitute", "SOLID"],
+                        items: [
+                            { id: "w4-a1", type: "alura", text: "C#: SOLID e padrões de projeto + Testes limpos em .NET", url: "https://www.alura.com.br/cursos-online-back-end/csharp-dotnet" },
+                            { id: "w4-m1", type: "ms", text: "Unit testing C# with xUnit", url: "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-with-dotnet-test" },
+                            { id: "w4-l1", type: "lab", text: "Suíte de testes unitários para cálculo de descontos, impostos e validação de status do pedido." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Fase 2: Engenharia de Dados e Performance com SQL Server",
+                subtitle: "Semanas 5 a 8 • T-SQL, índices, planos de execução, locks e EF Core + Dapper",
+                weeks: [
+                    {
+                        num: 5,
+                        title: "Modelagem Relacional e T-SQL",
+                        tags: ["CTEs", "Window Functions", "ROW_NUMBER", "LAG/LEAD"],
+                        items: [
+                            { id: "w5-a1", type: "alura", text: "Microsoft SQL Server 2022: consultas avançadas + T-SQL", url: "https://www.alura.com.br/curso-online-microsoft-sql-server-2022-consultas-avancadas" },
+                            { id: "w5-m1", type: "ms", text: "Window Functions (OVER Clause)", url: "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql" },
+                            { id: "w5-l1", type: "lab", text: "Modelar OrdersDb (Orders, OrderItems, Customers, OutboxMessages) e criar query analítica com Window Functions." }
+                        ]
+                    },
+                    {
+                        num: 6,
+                        title: "Indexação e Planos de Execução",
+                        tags: ["Covering Indexes", "INCLUDE", "1M linhas", "Logical Reads"],
+                        items: [
+                            { id: "w6-a1", type: "alura", text: "Microsoft SQL Server 2022: performance", url: "https://www.alura.com.br/curso-online-microsoft-sql-server-2022-performance" },
+                            { id: "w6-u1", type: "udemy", text: "SQL Server — Tuning e Performance (Índices e Execution Plans)", url: "https://www.udemy.com/courses/search/?q=SQL+Server+Tuning+Performance+Execution+Plans" },
+                            { id: "w6-m1", type: "ms", text: "SQL Server Index Architecture and Design Guide", url: "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-index-design-guide" },
+                            { id: "w6-l1", type: "lab", text: "Popular Orders com 1M linhas, eliminar Key Lookups com Covering Indexes e comparar Logical Reads." }
+                        ]
+                    },
+                    {
+                        num: 7,
+                        title: "Concorrência, Locks e Deadlocks",
+                        tags: ["Procedures", "Isolamento", "Deadlocks", "RCSI"],
+                        items: [
+                            { id: "w7-a1", type: "alura", text: "Microsoft SQL Server 2022: aprofundando em procedures e funções", url: "https://www.alura.com.br/curso-online-microsoft-sql-server-2022-procedures-funcoes" },
+                            { id: "w7-m1", type: "ms", text: "Transaction Locking and Row Versioning Guide", url: "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide" },
+                            { id: "w7-l1", type: "lab", text: "Simular duas sessões concorrentes, reproduzir um Deadlock e resolver ajustando ordenação e nível de isolamento." }
+                        ]
+                    },
+                    {
+                        num: 8,
+                        title: "Acesso Híbrido no .NET (EF Core + Dapper)",
+                        tags: ["EF Core", "Dapper", "AsNoTracking", "Keyset Pagination"],
+                        items: [
+                            { id: "w8-a1", type: "alura", text: ".NET: persistindo dados + avance na persistência com EF Core", url: "https://www.alura.com.br/cursos-online-back-end/csharp-dotnet" },
+                            { id: "w8-u1", type: "udemy", text: "Entity Framework Core Essencial — Macoratti", url: "https://www.udemy.com/courses/search/?q=Entity+Framework+Core+Essencial+Macoratti" },
+                            { id: "w8-m1", type: "ms", text: "Efficient Querying & Pagination in EF Core", url: "https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying" },
+                            { id: "w8-l1", type: "lab", text: "Camada híbrida: escrita transacional com EF Core e listagem paginada por cursor (Keyset) com Dapper." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Fase 3: Design de Software, Contratos e Resiliência",
+                subtitle: "Semanas 9 a 12 • Clean Architecture, DDD tático, Idempotency-Key, Polly e Testcontainers",
+                weeks: [
+                    {
+                        num: 9,
+                        title: "Clean Architecture e DDD Tático",
+                        tags: ["Aggregates", "Value Objects", "Domain Events"],
+                        items: [
+                            { id: "w9-a1", type: "alura", text: "Clean Architecture em .NET + DDD Estratégico", url: "https://www.alura.com.br/curso-online-arquitetura-dotnet-descomplicando-clean-architecture" },
+                            { id: "w9-u1", type: "udemy", text: "Clean Architecture Essencial — ASP .NET Core com C# (Macoratti)", url: "https://www.udemy.com/course/clean-architecture-essencial-asp-net-core-com-c/" },
+                            { id: "w9-m1", type: "ms", text: "Designing a DDD-oriented microservice", url: "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/ddd-oriented-microservice" },
+                            { id: "w9-l1", type: "lab", text: "Refatorar projeto em Domain, Application, Infrastructure e Api encapsulando regras no agregado Order." }
+                        ]
+                    },
+                    {
+                        num: 10,
+                        title: "Versionamento, Idempotency-Key e Rate Limit",
+                        tags: ["API Versioning", "Idempotency-Key", "Rate Limiting"],
+                        items: [
+                            { id: "w10-u1", type: "udemy", text: "Web API ASP.NET Core — Versionamento e Rate Limiting", url: "https://www.udemy.com/course/curso-web-api-asp-net-core-essencial/" },
+                            { id: "w10-m1", type: "ms", text: "Rate limiting middleware in ASP.NET Core", url: "https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit" },
+                            { id: "w10-l1", type: "lab", text: "Implementar cabeçalho Idempotency-Key no POST /orders e configurar Rate Limiting por cliente." }
+                        ]
+                    },
+                    {
+                        num: 11,
+                        title: "Resiliência HTTP com Polly",
+                        tags: ["Retry", "Circuit Breaker", "Timeout", "Jitter"],
+                        items: [
+                            { id: "w11-u1", type: "udemy", text: "Microsserviços com .NET — Polly e Circuit Breaker", url: "https://www.udemy.com/courses/search/?q=Microsservicos+com+.NET+Polly" },
+                            { id: "w11-m1", type: "ms", text: "Build resilient HTTP apps", url: "https://learn.microsoft.com/en-us/dotnet/core/resilience/http-resilience" },
+                            { id: "w11-l1", type: "lab", text: "Cliente HTTP tipado para antifraude com Retry (Backoff + Jitter), Circuit Breaker e Timeout." }
+                        ]
+                    },
+                    {
+                        num: 12,
+                        title: "Testes de Integração Reais",
+                        tags: ["WebApplicationFactory", "Testcontainers", "SQL Docker"],
+                        items: [
+                            { id: "w12-a1", type: "alura", text: "Testes em .NET: aplicando testes de integração em APIs", url: "https://www.alura.com.br/cursos-online-back-end/csharp-dotnet" },
+                            { id: "w12-m1", type: "ms", text: "Integration tests in ASP.NET Core", url: "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests" },
+                            { id: "w12-l1", type: "lab", text: "Subir SQL Server efêmero automaticamente durante o dotnet test com Testcontainers." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Fase 4: Hospedagem, Identidade e Rede no Azure",
+                subtitle: "Semanas 13 a 16 • Container Apps, Azure SQL, Zero Trust, Managed Identity e Private Endpoints",
+                weeks: [
+                    {
+                        num: 13,
+                        title: "Compute e Contêineres no Azure",
+                        tags: ["Dockerfile multi-stage", "ACR", "Container Apps"],
+                        items: [
+                            { id: "w13-a1", type: "alura", text: ".NET: Soluções em nuvem com Azure + AZ-204 Compute", url: "https://www.alura.com.br/curso-online-azure-dotnet" },
+                            { id: "w13-u1", type: "udemy", text: "AZ-204 — Alan Rodrigues / Higor Barbosa (Containers)", url: "https://www.udemy.com/courses/search/?q=AZ-204+Developing+Solutions+for+Microsoft+Azure" },
+                            { id: "w13-m1", type: "ms", text: "Azure Container Apps overview", url: "https://learn.microsoft.com/en-us/azure/container-apps/overview" },
+                            { id: "w13-l1", type: "lab", text: "Criar Dockerfile multi-stage (non-root), publicar imagem no ACR e hospedar no Azure Container Apps." }
+                        ]
+                    },
+                    {
+                        num: 14,
+                        title: "Azure SQL Database",
+                        tags: ["DTU vs vCore", "Serverless", "Geo-backup"],
+                        items: [
+                            { id: "w14-a1", type: "alura", text: "Certificação AZ-204: Azure Storage", url: "https://www.alura.com.br/cursos-online-devops/azure" },
+                            { id: "w14-m1", type: "ms", text: "Azure SQL purchasing models — DTU vs vCore", url: "https://learn.microsoft.com/en-us/azure/azure-sql/database/purchasing-models" },
+                            { id: "w14-l1", type: "lab", text: "Provisionar Azure SQL Database serverless, aplicar migrations EF Core e validar pool de conexões." }
+                        ]
+                    },
+                    {
+                        num: 15,
+                        title: "Zero Trust (Entra ID, Managed Identity, Key Vault)",
+                        tags: ["Entra ID", "Managed Identity", "Key Vault"],
+                        items: [
+                            { id: "w15-a1", type: "alura", text: "Azure Cloud: segurança e recursos avançados", url: "https://www.alura.com.br/cursos-online-devops/azure" },
+                            { id: "w15-m1", type: "ms", text: "Managed identities for Azure resources", url: "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview" },
+                            { id: "w15-l1", type: "lab", text: "Eliminar senhas do appsettings usando System-Assigned Managed Identity no Azure SQL e Key Vault." }
+                        ]
+                    },
+                    {
+                        num: 16,
+                        title: "Redes e Exposição Segura",
+                        tags: ["VNets", "Private Endpoints", "APIM"],
+                        items: [
+                            { id: "w16-a1", type: "alura", text: "Arquitetura de sistemas no Azure", url: "https://www.alura.com.br/cursos-online-devops/azure" },
+                            { id: "w16-m1", type: "ms", text: "Azure Private Endpoint & API Management", url: "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview" },
+                            { id: "w16-l1", type: "lab", text: "Isolar Azure SQL e Key Vault com Private Endpoints na VNet e publicar a API atrás do APIM com JWT." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Fase 5: Mensageria e Arquitetura Orientada a Eventos",
+                subtitle: "Semanas 17 a 20 • Service Bus, Outbox Pattern, DLQ, Event Grid e Azure Functions",
+                weeks: [
+                    {
+                        num: 17,
+                        title: "Azure Service Bus",
+                        tags: ["Topics", "Subscriptions", "ServiceBusProcessor"],
+                        items: [
+                            { id: "w17-u1", type: "udemy", text: "Azure Service Bus & Event Grid", url: "https://www.udemy.com/courses/search/?q=Azure+Service+Bus+Event+Grid" },
+                            { id: "w17-m1", type: "ms", text: "Azure Service Bus messaging overview", url: "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview" },
+                            { id: "w17-l1", type: "lab", text: "Provisionar Service Bus Standard, tópico orders-events com assinaturas filtradas e ServiceBusProcessor." }
+                        ]
+                    },
+                    {
+                        num: 18,
+                        title: "Transactional Outbox Pattern",
+                        tags: ["Order + OutboxMessage", "Relay Worker", "Atomicidade"],
+                        items: [
+                            { id: "w18-u1", type: "udemy", text: "Microservices Architecture on .NET — Mehmet Ozkaya", url: "https://www.udemy.com/courses/search/?q=Microservices+Architecture+and+Implementation+on+.NET+Mehmet+Ozkaya" },
+                            { id: "w18-m1", type: "ms", text: "Transactional Outbox pattern", url: "https://learn.microsoft.com/en-us/azure/architecture/patterns/transactional-outbox" },
+                            { id: "w18-l1", type: "lab", text: "Gravar Order e OutboxMessage na mesma transação no SQL e criar Outbox Relay Worker publicando no Service Bus." }
+                        ]
+                    },
+                    {
+                        num: 19,
+                        title: "Idempotência de Consumidor e Dead-Letter Queue (DLQ)",
+                        tags: ["Inbox Pattern", "MessageId", "DLQ"],
+                        items: [
+                            { id: "w19-m1", type: "ms", text: "Service Bus dead-letter queues (DLQ)", url: "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues" },
+                            { id: "w19-l1", type: "lab", text: "Deduplicação por MessageId no consumidor de pagamentos e reprocessamento de mensagens na DLQ." }
+                        ]
+                    },
+                    {
+                        num: 20,
+                        title: "Eventos Reativos e Serverless",
+                        tags: ["Event Grid", "Azure Functions Isolated", "Claim Check"],
+                        items: [
+                            { id: "w20-a1", type: "alura", text: "Azure Functions: incorpore funções a uma loja virtual", url: "https://www.alura.com.br/curso-online-azure-functions-incorpore-funcoes-loja-virtual" },
+                            { id: "w20-m1", type: "ms", text: "C# Azure Functions isolated worker guide", url: "https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide" },
+                            { id: "w20-l1", type: "lab", text: "Azure Function acionada por Event Grid ao gravar comprovante PDF no Blob Storage (Claim Check Pattern)." }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "Fase 6: DevOps, Infraestrutura como Código e Observabilidade",
+                subtitle: "Semanas 21 a 24 • Bicep/Terraform, CI/CD, OpenTelemetry, k6, FinOps e Diagramas C4",
+                weeks: [
+                    {
+                        num: 21,
+                        title: "Infraestrutura como Código (IaC)",
+                        tags: ["Bicep", "Terraform", "Módulos"],
+                        items: [
+                            { id: "w21-a1", type: "alura", text: "Terraform na Azure — Infraestrutura como Código", url: "https://www.alura.com.br/cursos-online-devops/azure" },
+                            { id: "w21-u1", type: "udemy", text: "Azure Bicep — IaC Completo", url: "https://www.udemy.com/courses/search/?q=Azure+Bicep+Infrastructure+as+Code" },
+                            { id: "w21-m1", type: "ms", text: "Bicep documentation & best practices", url: "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/" },
+                            { id: "w21-l1", type: "lab", text: "Criar módulos Bicep (network, data, messaging, compute) para provisionar e destruir o ambiente." }
+                        ]
+                    },
+                    {
+                        num: 22,
+                        title: "Pipelines de CI/CD Multi-estágio",
+                        tags: ["Azure DevOps", "GitHub Actions", "Testcontainers CI"],
+                        items: [
+                            { id: "w22-a1", type: "alura", text: "Azure DevOps: pipelines de CI/CD", url: "https://www.alura.com.br/cursos-online-devops/azure" },
+                            { id: "w22-u1", type: "udemy", text: "Azure DevOps CI/CD para .NET — Higor Barbosa", url: "https://www.udemy.com/courses/search/?q=Azure+DevOps+CI%2FCD+.NET+Higor+Barbosa" },
+                            { id: "w22-m1", type: "ms", text: "Build and deploy .NET apps with GitHub Actions", url: "https://learn.microsoft.com/en-us/dotnet/devops/github-actions-overview" },
+                            { id: "w22-l1", type: "lab", text: "Pipeline multi-estágio rodando Testcontainers no PR e deploy automático via ACR/Bicep na main." }
+                        ]
+                    },
+                    {
+                        num: 23,
+                        title: "Observabilidade Distribuída",
+                        tags: ["OpenTelemetry", "Application Insights", "TraceId"],
+                        items: [
+                            { id: "w23-u1", type: "udemy", text: "OpenTelemetry in .NET", url: "https://www.udemy.com/courses/search/?q=OpenTelemetry+in+.NET" },
+                            { id: "w23-m1", type: "ms", text: ".NET observability with OpenTelemetry", url: "https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel" },
+                            { id: "w23-l1", type: "lab", text: "Instrumentar API, Worker e Function com OpenTelemetry e rastrear TraceId no Application Map." }
+                        ]
+                    },
+                    {
+                        num: 24,
+                        title: "Resiliência Operacional, FinOps e Revisão Final",
+                        tags: ["k6", "FinOps", "Azure Cost Management", "Diagramas C4"],
+                        items: [
+                            { id: "w24-a1", type: "alura", text: "Gestão Cloud Azure: analise, monitore e otimize os custos na nuvem", url: "https://www.alura.com.br/cursos-online-devops/azure" },
+                            { id: "w24-m1", type: "ms", text: "Azure Cost Management & Trilha Oficial AZ-204", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/" },
+                            { id: "w24-l1", type: "lab", text: "Teste de carga com k6, alertas de orçamento no Azure Monitor e diagramas C4 no README." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Persistência robusta: localStorage (principal, até 5MB) + Cookies (fallback)
+        function getCookie(name) {
+            const match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+            return match ? decodeURIComponent(match[1]) : null;
+        }
+
+        function setCookie(name, value) {
+            try {
+                // Cookies têm limite ~4KB por entrada; evita gravar se exceder o limite
+                const encoded = encodeURIComponent(value);
+                if (encoded.length < 3800) {
+                    document.cookie = `${name}=${encoded}; max-age=31536000; path=/`;
+                }
+            } catch (e) {
+                console.warn("Cookie indisponível neste contexto:", e);
+            }
+        }
+
+        function loadState() {
+            let raw = null;
+            try {
+                raw = localStorage.getItem(STORAGE_KEY);
+            } catch (e) {
+                console.warn("localStorage indisponível para leitura:", e);
+            }
+            if (!raw) {
+                try {
+                    raw = getCookie(STORAGE_KEY);
+                } catch (e) {
+                    console.warn("Cookie indisponível para leitura:", e);
+                }
+            }
+            try {
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        done: parsed.done || {},
+                        notes: parsed.notes || {},
+                        collapsed: parsed.collapsed || {},
+                        theme: parsed.theme || "dark"
+                    };
+                }
+            } catch (e) {
+                console.error("Erro ao carregar estado:", e);
+            }
+            return { done: {}, notes: {}, collapsed: {}, theme: "dark" };
+        }
+
+        function applyTheme() {
+            const btn = document.getElementById("btnThemeToggle");
+            if (state.theme === "light") {
+                document.documentElement.classList.remove("dark");
+                if (btn) btn.textContent = "🌙 Tema Escuro";
+            } else {
+                document.documentElement.classList.add("dark");
+                if (btn) btn.textContent = "☀️ Tema Claro";
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 2600);
+        }
+
+        function escapeHtml(str) {
+            if (!str) return "";
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        let state = loadState();
+        applyTheme();
+
+        const badgeStyles = {
+            alura: { cls: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30", label: "Alura" },
+            udemy: { cls: "bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30", label: "Udemy" },
+            ms:    { cls: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30", label: "MS Learn" },
+            lab:   { cls: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30", label: "Prática" }
+        };
+
+        // Preenche select de fases
+        const filterPhase = document.getElementById("filterPhase");
+        ROADMAP_24W.forEach(p => {
+            const opt = document.createElement("option");
+            opt.value = p.id;
+            opt.textContent = p.title;
+            filterPhase.appendChild(opt);
+        });
+
+        function render() {
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            const fp = filterPhase.value;
+            const fs = document.getElementById("filterStatus").value;
+            const container = document.getElementById("appContainer");
+            const empty = document.getElementById("emptyState");
+
+            let totalTasks = 0, doneTasks = 0;
+            let aluraT = 0, aluraD = 0;
+            let udemyT = 0, udemyD = 0;
+            let labT = 0, labD = 0;
+            let weeksDone = 0;
+            let visiblePhases = 0;
+
+            const html = ROADMAP_24W.map(phase => {
+                // Estatísticas globais
+                let pTotal = 0, pDone = 0;
+                phase.weeks.forEach(w => {
+                    const allW = w.items.every(it => !!state.done[it.id]);
+                    if (allW) weeksDone++;
+                    w.items.forEach(it => {
+                        totalTasks++; pTotal++;
+                        const ok = !!state.done[it.id];
+                        if (ok) { doneTasks++; pDone++; }
+                        if (it.type === "alura") { aluraT++; if (ok) aluraD++; }
+                        if (it.type === "udemy") { udemyT++; if (ok) udemyD++; }
+                        if (it.type === "lab")   { labT++;   if (ok) labD++; }
+                    });
+                });
+
+                if (fp !== "all" && String(phase.id) !== fp) return "";
+
+                const visibleWeeks = phase.weeks.map(w => {
+                    const items = w.items.filter(it => {
+                        const ok = !!state.done[it.id];
+                        if (fs === "done" && !ok) return false;
+                        if (fs === "pending" && ok) return false;
+                        if (q) {
+                            const hay = `${it.text} ${w.title} ${w.tags.join(" ")} ${state.notes["w" + w.num] || ""}`.toLowerCase();
+                            if (!hay.includes(q)) return false;
+                        }
+                        return true;
+                    });
+                    if (!items.length) return null;
+                    return { ...w, items, allDone: w.items.every(it => !!state.done[it.id]) };
+                }).filter(Boolean);
+
+                if (!visibleWeeks.length) return "";
+                visiblePhases++;
+
+                const pPct = pTotal ? Math.round((pDone / pTotal) * 100) : 0;
+                const isCollapsed = !!state.collapsed[phase.id];
+
+                const weeksHTML = visibleWeeks.map(w => `
+                    <article class="rounded-2xl border p-4 sm:p-5 flex flex-col justify-between transition-colors duration-200 ${
+                        w.allDone
+                            ? 'bg-emerald-50/70 dark:bg-emerald-950/15 border-emerald-300 dark:border-emerald-800/60'
+                            : 'bg-slate-50/70 dark:bg-slate-950/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                    }">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold ${
+                                    w.allDone ? 'bg-emerald-500 text-white dark:text-slate-950' : 'bg-slate-200 dark:bg-slate-800 text-sky-700 dark:text-sky-400'
+                                }">Semana ${String(w.num).padStart(2, '0')}</span>
+                                <span class="text-xs font-mono ${w.allDone ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-500'}">
+                                    ${w.allDone ? 'Concluída' : `${w.items.filter(i => state.done[i.id]).length}/${w.items.length} itens`}
+                                </span>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">${escapeHtml(w.title)}</h3>
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                ${w.tags.map(t => `<span class="px-2 py-0.5 text-[11px] font-mono rounded bg-slate-200/80 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">${escapeHtml(t)}</span>`).join("")}
+                            </div>
+                            <div class="mt-4 space-y-2 border-t border-slate-200 dark:border-slate-800/80 pt-3">
+                                ${w.items.map(it => {
+                                    const ok = !!state.done[it.id];
+                                    const b = badgeStyles[it.type];
+                                    return `
+                                        <div class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-200/50 dark:hover:bg-slate-800/40 transition">
+                                            <input type="checkbox" class="task-checkbox mt-0.5 w-4 h-4 rounded border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-sky-500 focus:ring-sky-500/40 cursor-pointer shrink-0"
+                                                ${ok ? "checked" : ""} onchange="toggleItem('${it.id}')">
+                                            <div class="task-content flex-1 min-w-0">
+                                                <div class="flex items-center gap-2 flex-wrap mb-1">
+                                                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase border ${b.cls}">${b.label}</span>
+                                                    ${it.url ? `<a href="${it.url}" target="_blank" rel="noopener" class="text-[11px] text-sky-600 dark:text-sky-400 hover:underline font-medium">Abrir ↗</a>` : ""}
+                                                </div>
+                                                <p class="task-title text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">${escapeHtml(it.text)}</p>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+                        </div>
+                        <textarea rows="2" placeholder="Anotações da Semana ${w.num} (links GitHub, comandos, dúvidas)..."
+                            oninput="updateNote(${w.num}, this.value)"
+                            class="mt-3 w-full text-xs p-2.5 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40 resize-y"
+                        >${escapeHtml(state.notes["w" + w.num] || "")}</textarea>
+                    </article>
+                `).join("");
+
+                return `
+                    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 overflow-hidden transition-colors duration-200">
+                        <button onclick="togglePhase(${phase.id})" class="w-full px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-850 transition text-left">
+                            <div class="flex items-center gap-3">
+                                <span class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-transform ${isCollapsed ? '-rotate-90' : ''}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                    </svg>
+                                </span>
+                                <div>
+                                    <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(phase.title)}</h2>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(phase.subtitle)}</p>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-xs font-mono font-bold ${pPct === 100 ? 'text-emerald-600 dark:text-emerald-400' : 'text-sky-600 dark:text-sky-400'}">${pDone}/${pTotal} (${pPct}%)</span>
+                                <div class="w-28 bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 mt-1 overflow-hidden">
+                                    <div class="${pPct === 100 ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-sky-500'} h-1.5 rounded-full transition-all" style="width:${pPct}%"></div>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="${isCollapsed ? 'hidden' : 'grid'} grid-cols-1 lg:grid-cols-2 gap-4 p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800">
+                            ${weeksHTML}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            container.innerHTML = html;
+            empty.classList.toggle("hidden", visiblePhases > 0);
+
+            const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+            document.getElementById("statPct").textContent = pct + "%";
+            document.getElementById("progressBar").style.width = pct + "%";
+            document.getElementById("statDone").textContent = `${doneTasks} / ${totalTasks}`;
+            document.getElementById("statWeeks").textContent = `${weeksDone} / 24 semanas concluídas`;
+            document.getElementById("statCourses").textContent = `${aluraD + udemyD} / ${aluraT + udemyT}`;
+            document.getElementById("statAlura").textContent = `Alura: ${aluraD}/${aluraT}`;
+            document.getElementById("statUdemy").textContent = `Udemy: ${udemyD}/${udemyT}`;
+            document.getElementById("statLabs").textContent = `${labD} / ${labT}`;
+        }
+
+        function saveState() {
+            const raw = JSON.stringify(state);
+            let saved = false;
+            try {
+                localStorage.setItem(STORAGE_KEY, raw);
+                saved = true;
+            } catch (e) {
+                console.warn("localStorage indisponível para gravação:", e);
+            }
+            setCookie(STORAGE_KEY, raw);
+            const el = document.getElementById("saveStatus");
+            if (el) {
+                if (saved) {
+                    el.textContent = "Salvo às " + new Date().toLocaleTimeString("pt-BR");
+                } else {
+                    el.textContent = "Aviso: navegador bloqueou salvamento local";
+                }
+            }
+        }
+
+        window.toggleItem = function(id) {
+            state.done[id] = !state.done[id];
+            saveState();
+            render();
+        };
+
+        window.updateNote = function(weekNum, value) {
+            state.notes["w" + weekNum] = value;
+            saveState();
+        };
+
+        window.togglePhase = function(phaseId) {
+            state.collapsed[phaseId] = !state.collapsed[phaseId];
+            saveState();
+            render();
+        };
+
+        document.getElementById("btnThemeToggle").addEventListener("click", () => {
+            state.theme = state.theme === "dark" ? "light" : "dark";
+            applyTheme();
+            saveState();
+        });
+
+        document.getElementById("btnExpandAll").addEventListener("click", () => {
+            ROADMAP_24W.forEach(p => { state.collapsed[p.id] = false; });
+            saveState(); render();
+        });
+
+        document.getElementById("btnCollapseAll").addEventListener("click", () => {
+            ROADMAP_24W.forEach(p => { state.collapsed[p.id] = true; });
+            saveState(); render();
+        });
+
+        document.getElementById("btnExportJson").addEventListener("click", () => {
+            try {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "progresso-24-semanas-dotnet-azure.json";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("Backup JSON exportado!");
+            } catch (err) {
+                console.error(err);
+                showToast("Erro ao exportar JSON.");
+            }
+        });
+
+        document.getElementById("inputImportJson").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    state = {
+                        done: parsed.done || {},
+                        notes: parsed.notes || {},
+                        collapsed: parsed.collapsed || {},
+                        theme: parsed.theme || state.theme || "dark"
+                    };
+                    applyTheme();
+                    saveState();
+                    render();
+                    showToast("Progresso importado com sucesso!");
+                } catch (err) {
+                    console.error(err);
+                    showToast("Arquivo JSON inválido.");
+                } finally {
+                    e.target.value = "";
+                }
+            };
+            reader.readAsText(file);
+        });
+
+        document.getElementById("searchInput").addEventListener("input", render);
+        filterPhase.addEventListener("change", render);
+        document.getElementById("filterStatus").addEventListener("change", render);
+
+        document.getElementById("btnClearFilters").addEventListener("click", () => {
+            document.getElementById("searchInput").value = "";
+            filterPhase.value = "all";
+            document.getElementById("filterStatus").value = "all";
+            render();
+        });
+
+        // Modal de Reset (sem confirm())
+        const resetModal = document.getElementById("resetModal");
+        document.getElementById("btnOpenReset").addEventListener("click", () => {
+            resetModal.classList.remove("hidden");
+            resetModal.classList.add("flex");
+        });
+        document.getElementById("btnCancelReset").addEventListener("click", () => {
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+        });
+        document.getElementById("btnConfirmReset").addEventListener("click", () => {
+            const currentTheme = state.theme || "dark";
+            state = { done: {}, notes: {}, collapsed: {}, theme: currentTheme };
+            saveState();
+            render();
+            resetModal.classList.add("hidden");
+            resetModal.classList.remove("flex");
+            showToast("Progresso zerado com sucesso.");
+        });
+
+        render();
+    </script>
+</body>
+</html>
